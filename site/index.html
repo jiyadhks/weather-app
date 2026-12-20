@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="dark" />
+    <meta name="theme-color" content="#07060a" />
+    <meta
+      name="description"
+      content="Check the sky's credit score before you step out. Current weather, one card, one plain-language verdict."
+    />
+    <title>SKYCRED · Weather</title>
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Skip to weather</a>
+
+    <div class="page-shell">
+      <header class="site-header">
+        <div class="brand-row">
+          <div class="brand" aria-label="SKYCRED Weather">
+            <span class="brand-mark" aria-hidden="true">☁️</span>
+            <span class="brand-wordmark">SKY<span class="gold-text">CRED</span></span>
+          </div>
+          <span class="live-badge">
+            <span class="live-dot" aria-hidden="true"></span>
+            LIVE WEATHER
+          </span>
+        </div>
+
+        <div class="hero-copy">
+          <h1 class="tagline">
+            Check the sky’s <span class="gradient-text">credit score</span> before you step out.
+          </h1>
+          <p class="hero-subtitle">Real-time conditions, translated into one very honest line.</p>
+        </div>
+      </header>
+
+      <main id="main-content" class="main-content">
+        <section class="search-section" aria-labelledby="search-heading">
+          <h2 id="search-heading" class="sr-only">Search for a city</h2>
+          <form id="search-form" class="search-form" role="search" novalidate>
+            <label class="sr-only" for="city-input">City name</label>
+            <svg class="search-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <circle cx="11" cy="11" r="6.5" stroke="currentColor" stroke-width="1.8" />
+              <path d="m16 16 4.2 4.2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+            </svg>
+            <input
+              id="city-input"
+              type="text"
+              placeholder="Enter a city name..."
+              autocomplete="off"
+              spellcheck="false"
+            />
+            <button type="submit" class="search-button">
+              <span>Search</span>
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M4 12h15m-6-6 6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </button>
+          </form>
+
+          <p id="chips-label" class="chips-label">Popular cities</p>
+          <div id="city-chips" class="chips" role="group" aria-labelledby="chips-label"></div>
+        </section>
+
+        <div id="loading-state" class="loading-state" role="status" aria-live="polite" hidden>
+          <span class="spinner" aria-hidden="true"></span>
+          <p id="loading-text"></p>
+        </div>
+
+        <div id="error-state" class="error-state" role="alert" hidden>
+          <span class="error-mark" aria-hidden="true">!</span>
+          <p id="error-text"></p>
+        </div>
+
+        <section class="card-stage" aria-label="Current weather">
+          <article id="weather-card" class="weather-card card-enter" hidden>
+            <div class="card-art" aria-hidden="true">
+              <span class="art-grid"></span>
+              <span class="art-orb art-orb-gold"></span>
+              <span class="art-orb art-orb-violet"></span>
+              <span class="art-shine"></span>
+            </div>
+
+            <div class="card-content">
+              <div class="card-top">
+                <div class="card-identity">
+                  <div class="card-brand-row">
+                    <span class="card-chip" aria-hidden="true"></span>
+                    <span class="card-issuer">SKYCRED</span>
+                  </div>
+                  <h2 id="card-city" class="card-city">—</h2>
+                  <p id="card-region" class="card-region" hidden></p>
+                  <p id="card-local-time" class="card-local-time"></p>
+                </div>
+
+                <div class="card-condition">
+                  <img
+                    id="card-icon"
+                    class="condition-icon"
+                    width="72"
+                    height="72"
+                    alt=""
+                    decoding="async"
+                    referrerpolicy="no-referrer"
+                    hidden
+                  />
+                  <span id="card-condition" class="condition-text" hidden></span>
+                </div>
+              </div>
+
+              <div class="card-reading">
+                <p class="card-temperature">
+                  <span id="temperature-value">—</span><span class="temperature-unit">°C</span>
+                </p>
+                <p id="card-feels-like" class="feels-like"></p>
+              </div>
+
+              <div id="mood-pill" class="mood-pill" data-tone="mild">
+                <span id="mood-emoji" class="mood-emoji" aria-hidden="true">🙂</span>
+                <span class="mood-copy">
+                  <span id="mood-label" class="mood-label">Mild Mood</span>
+                  <span id="mood-advice" class="mood-advice">Nothing extreme — a balanced day ahead.</span>
+                </span>
+              </div>
+
+              <dl class="stats-grid">
+                <div class="stat-tile">
+                  <dt>Humidity</dt>
+                  <dd id="stat-humidity">—</dd>
+                </div>
+                <div class="stat-tile">
+                  <dt>Wind</dt>
+                  <dd id="stat-wind">—</dd>
+                </div>
+                <div class="stat-tile">
+                  <dt>UV Index</dt>
+                  <dd id="stat-uv">—</dd>
+                </div>
+              </dl>
+            </div>
+          </article>
+        </section>
+
+        <section id="json-section" class="json-panel card-enter" aria-labelledby="json-heading" hidden>
+          <div class="json-header">
+            <div>
+              <p class="section-kicker">Developer view</p>
+              <h2 id="json-heading" class="json-heading">API response</h2>
+            </div>
+            <div class="tabs" role="tablist" aria-label="Response format">
+              <button
+                id="tab-formatted"
+                class="tab"
+                type="button"
+                role="tab"
+                data-tab="formatted"
+                aria-selected="true"
+                aria-controls="panel-formatted"
+                tabindex="0"
+              >
+                Formatted JSON
+              </button>
+              <button
+                id="tab-raw"
+                class="tab"
+                type="button"
+                role="tab"
+                data-tab="raw"
+                aria-selected="false"
+                aria-controls="panel-raw"
+                tabindex="-1"
+              >
+                Raw JSON
+              </button>
+            </div>
+          </div>
+
+          <div id="panel-formatted" class="tab-panel" role="tabpanel" aria-labelledby="tab-formatted" tabindex="0">
+            <div class="code-box">
+              <div class="code-toolbar">
+                <span class="code-label">FORMATTED · 2-SPACE INDENT</span>
+                <button id="copy-formatted" class="copy-button" type="button">
+                  <svg class="copy-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                    <rect x="9" y="9" width="11" height="11" rx="2" stroke="currentColor" stroke-width="1.7" />
+                    <path d="M15 9V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h3" stroke="currentColor" stroke-width="1.7" />
+                  </svg>
+                  <svg class="check-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                    <path d="m5 13 4 4L19 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                  </svg>
+                  <span class="sr-only">Formatted JSON: </span>
+                  <span id="copy-formatted-label" aria-live="polite">Copy</span>
+                </button>
+              </div>
+              <pre class="json-code"><code id="json-formatted"></code></pre>
+            </div>
+          </div>
+
+          <div id="panel-raw" class="tab-panel" role="tabpanel" aria-labelledby="tab-raw" tabindex="0" hidden>
+            <div class="code-box">
+              <div class="code-toolbar">
+                <span class="code-label">RAW · MINIFIED</span>
+                <button id="copy-raw" class="copy-button" type="button">
+                  <svg class="copy-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                    <rect x="9" y="9" width="11" height="11" rx="2" stroke="currentColor" stroke-width="1.7" />
+                    <path d="M15 9V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h3" stroke="currentColor" stroke-width="1.7" />
+                  </svg>
+                  <svg class="check-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                    <path d="m5 13 4 4L19 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                  </svg>
+                  <span class="sr-only">Raw JSON: </span>
+                  <span id="copy-raw-label" aria-live="polite">Copy</span>
+                </button>
+              </div>
+              <pre class="json-code"><code id="json-raw"></code></pre>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <footer class="site-footer">
+        <p>
+          Powered by <a href="https://www.weatherapi.com/" target="_blank" rel="noopener noreferrer">WeatherAPI.com</a>
+          · Not a real credit score, just vibes.
+        </p>
+      </footer>
+    </div>
+
+    <script src="./config.js"></script>
+    <script type="module" src="./app.js"></script>
+  </body>
+</html>

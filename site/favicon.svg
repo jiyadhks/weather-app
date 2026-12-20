@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="SKYCRED cloud">
+  <defs>
+    <linearGradient id="skycred" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#ffe4a3" />
+      <stop offset="0.48" stop-color="#f2bf55" />
+      <stop offset="1" stop-color="#a56bff" />
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="16" fill="url(#skycred)" />
+  <path d="M21.4 43a8.8 8.8 0 0 1 .5-17.6 12 12 0 0 1 22.4 3.1A8.2 8.2 0 0 1 44.5 43H21.4Z" fill="#fff" opacity="0.96" />
+</svg>

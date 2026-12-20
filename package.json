@@ -1,0 +1,15 @@
+{
+  "name": "skycred-weather",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "SKYCRED — a CRED-styled current-weather card powered by WeatherAPI.com",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "preview": "npm run build && node scripts/serve.mjs",
+    "test": "node --test"
+  }
+}
